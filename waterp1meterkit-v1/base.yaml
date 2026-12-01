@@ -257,7 +257,7 @@ sensor:
     id: sensor_uptime
     name: "${friendly_name} Uptime"
     entity_category: diagnostic
-    update_interval: 30s
+    update_interval: 60s
 
   # ESP32 internal temperature for owner diagnostics.
   - platform: internal_temperature
@@ -272,68 +272,132 @@ sensor:
       id: dsmr_electricity_delivered_1
       name: "Energy Consumed Tariff 1"
       state_class: total_increasing
+      filters:
+        - throttle: 5min
     energy_returned_tariff1:
       id: dsmr_electricity_returned_1
       name: "Energy Produced Tariff 1"
       state_class: total_increasing
+      filters:
+        - throttle: 5min
     energy_delivered_tariff2:
       id: dsmr_electricity_delivered_2
       name: "Energy Consumed Tariff 2"
       state_class: total_increasing
+      filters:
+        - throttle: 5min
     energy_returned_tariff2:
       id: dsmr_electricity_returned_2
       name: "Energy Produced Tariff 2"
       state_class: total_increasing
+      filters:
+        - throttle: 5min
     power_delivered:
       accuracy_decimals: 3
       id: dsmr_electricity_currently_delivered
       name: "Power Consumed"
+      filters:
+        - or:
+            - throttle: 60s
+            - delta: 0.300
     power_returned:
       accuracy_decimals: 3
       id: dsmr_electricity_currently_returned
       name: "Power Produced"
+      filters:
+        - or:
+            - throttle: 60s
+            - delta: 0.300
     voltage_l1:
       id: dsmr_phase_voltage_l1
       name: "Voltage Phase 1"
+      filters:
+        - or:
+            - throttle: 5min
+            - delta: 2.0
     voltage_l2:
       id: dsmr_phase_voltage_l2
       name: "Voltage Phase 2"
+      filters:
+        - or:
+            - throttle: 5min
+            - delta: 2.0
     voltage_l3:
       id: dsmr_phase_voltage_l3
       name: "Voltage Phase 3"
+      filters:
+        - or:
+            - throttle: 5min
+            - delta: 2.0
     current_l1:
       id: dsmr_phase_power_current_l1
       name: "Current Phase 1"
+      filters:
+        - or:
+            - throttle: 60s
+            - delta: 1.5
     current_l2:
       id: dsmr_phase_power_current_l2
       name: "Current Phase 2"
+      filters:
+        - or:
+            - throttle: 60s
+            - delta: 1.5
     current_l3:
       id: dsmr_phase_power_current_l3
       name: "Current Phase 3"
+      filters:
+        - or:
+            - throttle: 60s
+            - delta: 1.5
     power_delivered_l1:
       accuracy_decimals: 3
       id: dsmr_phase_currently_delivered_l1
       name: "Power Consumed Phase 1"
+      filters:
+        - or:
+            - throttle: 60s
+            - delta: 0.300
     power_delivered_l2:
       accuracy_decimals: 3
       id: dsmr_phase_currently_delivered_l2
       name: "Power Consumed Phase 2"
+      filters:
+        - or:
+            - throttle: 60s
+            - delta: 0.300
     power_delivered_l3:
       accuracy_decimals: 3
       id: dsmr_phase_currently_delivered_l3
       name: "Power Consumed Phase 3"
+      filters:
+        - or:
+            - throttle: 60s
+            - delta: 0.300
     power_returned_l1:
       accuracy_decimals: 3
       id: dsmr_phase_currently_returned_l1
       name: "Power Produced Phase 1"
+      filters:
+        - or:
+            - throttle: 60s
+            - delta: 0.300
     power_returned_l2:
       accuracy_decimals: 3
       id: dsmr_phase_currently_returned_l2
       name: "Power Produced Phase 2"
+      filters:
+        - or:
+            - throttle: 60s
+            - delta: 0.300
     power_returned_l3:
       accuracy_decimals: 3
       id: dsmr_phase_currently_returned_l3
       name: "Power Produced Phase 3"
+      filters:
+        - or:
+            - throttle: 60s
+            - delta: 0.300
     gas_delivered:
       id: dsmr_extra_device_delivered
       name: "Gas Consumed"
@@ -496,7 +560,7 @@ sensor:
       name: "Humidity"
       filters:
         offset: 12
-    update_interval: 60s
+    update_interval: 5min
 
 text_sensor:
   - platform: version
