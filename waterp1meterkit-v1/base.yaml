@@ -461,6 +461,8 @@ sensor:
       id: dsmr_gas_device_type
       name: "DSMR Gas Device Type"
       disabled_by_default: true
+      filters:
+        - throttle: 60min
     gas_valve_position:
       id: dsmr_gas_valve_position
       name: "DSMR Gas Valve Position"
