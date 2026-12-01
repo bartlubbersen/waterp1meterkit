@@ -402,41 +402,60 @@ sensor:
       id: dsmr_extra_device_delivered
       name: "Gas Consumed"
       state_class: total_increasing
+      filters:
+        - or:
+            - throttle: 5min
 
-    # Electricity quality sensors
+    # Electricity quality sensors (rarely change, not actively used)
     electricity_failures:
       id: dsmr_electricity_failures
       name: "Electricity Failures"
       icon: "mdi:flash-alert"
+      filters:
+        - throttle: 15min
     electricity_long_failures:
       id: dsmr_electricity_long_failures
       name: "Electricity Long Failures"
       icon: "mdi:flash-alert-outline"
+      filters:
+        - throttle: 15min
     electricity_sags_l1:
       id: dsmr_electricity_sags_l1
       name: "Voltage Sags Phase 1"
       icon: "mdi:sine-wave"
+      filters:
+        - throttle: 15min
     electricity_sags_l2:
       id: dsmr_electricity_sags_l2
       name: "Voltage Sags Phase 2"
       icon: "mdi:sine-wave"
+      filters:
+        - throttle: 15min
     electricity_sags_l3:
       id: dsmr_electricity_sags_l3
       name: "Voltage Sags Phase 3"
       icon: "mdi:sine-wave"
+      filters:
+        - throttle: 15min
     electricity_swells_l1:
       id: dsmr_electricity_swells_l1
       name: "Voltage Swells Phase 1"
       icon: "mdi:sine-wave"
+      filters:
+        - throttle: 15min
     electricity_swells_l2:
       id: dsmr_electricity_swells_l2
       name: "Voltage Swells Phase 2"
       icon: "mdi:sine-wave"
+      filters:
+        - throttle: 15min
     electricity_swells_l3:
       id: dsmr_electricity_swells_l3
       name: "Voltage Swells Phase 3"
       icon: "mdi:sine-wave"
-
+      filters:
+        - throttle: 15min
+ 
     # Belgium and MBus specific sensors (disabled by default, enable in HA if needed)
     gas_device_type:
       id: dsmr_gas_device_type
